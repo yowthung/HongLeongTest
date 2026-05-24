@@ -1,0 +1,44 @@
+﻿@page                                  
+@model AcmePortal.Pages.Transaction.IndexModel
+@{
+    ViewData["Title"] = "All Purchase";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4>Purchases</h4>
+    @if (User.IsInRole(AppRoles.Admin))
+    {
+        <a asp-page="./Purchase" class="btn btn-primary">Add Purchase</a>
+    }
+</div>
+
+<table @* id="purchasesTable" *@ class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th class="ps-3">Reference Number</th>
+            <th>Timestamp</th>
+            <th>Customer Identity</th>
+            <th>Purchased Product</th>
+            <th class="text-center">Quantity</th>
+            <th class="text-end pe-3">Total Value ($)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var purchase in Model.PurchaseTransactions)
+        {
+            <tr>
+                <td>@purchase.ReferenceNumber</td>
+                <td>@purchase.DateOfPurchase.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")</td>
+                <td>@purchase.CustomerName</td>
+                <td>@purchase.ProductName</td>
+                <td>@purchase.Quantity</td>
+                <td>$@purchase.TotalPrice.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@* @section Scripts {
+    <script>$('#purchasesTable').DataTable();</script>
+} *@

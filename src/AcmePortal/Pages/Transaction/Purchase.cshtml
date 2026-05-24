@@ -1,0 +1,86 @@
+﻿@page
+@model AcmePortal.Pages.Transaction.PurchaseModel
+@{
+    ViewData["Title"] = "Secure Transaction Terminal";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">🏬 Secure Retail Transaction Terminal</h2>
+
+    <!-- Operational State Alerts -->
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            ⚡ @Model.SuccessMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            🛑 @Model.ErrorMessage
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- FORM PANEL -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-primary mb-4">
+                <div class="card-header bg-primary text-white"><h5>New Customer Purchase</h5></div>
+                <div class="card-body">
+                    <form method="post" asp-page-handler="ProcessPurchase">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Select Product Portfolio</label>
+                            <select asp-for="NewOrder.SelectedProductId" class="form-select" required>
+                                <option value="">-- Select Active Inventory --</option>
+                                @foreach (var item in Model.ActiveInventory)
+                                {
+                                    <option value="@item.Id">@item.Name ($@item.Price) - Stock: @item.Quantity</option>
+                                }
+                            </select>
+                            <span asp-validation-for="NewOrder.SelectedProductId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Customer Full Name</label>                                              
+                            <select asp-for="NewOrder.CustomerName" class="form-select" required>
+                                <option value="">-- Select Active Customer --</option>
+                                @foreach (var item in Model.ActiveCustomer)
+                                {
+                                    <option value="@item.Id">@item.Name ($@item.Name) - Name: @item.Name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="NewOrder.CustomerName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Order Quantity</label>
+                            <input asp-for="NewOrder.Quantity" type="number" min="1" class="form-control" value="1" required />
+                            <span asp-validation-for="NewOrder.Quantity" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold">Purcahse</button>
+                    </form>
+                </div>
+            </div>
+            
+           @*  <!-- CURRENT STOCK METRICS CARD -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white"><h6>Real-Time Stock Audit Balance</h6></div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var item in Model.ActiveInventory)
+                    {
+                        var stockBadge = item.Quantity == 0 ? "bg-danger" : item.Quantity < 5 ? "bg-warning text-dark" : "bg-success";
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            @item.Name
+                            <span class="badge @stockBadge rounded-pill">@item.Quantity units left</span>
+                        </li>
+                    }
+                </ul>
+            </div> *@
+        </div>
+
+        
+    </div>
+</div>
